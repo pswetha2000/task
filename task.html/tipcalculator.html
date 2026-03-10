@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIP AMOUNT</title>
+    <h1>HOTEL BILL</h1>
+    <script>
+        function addValues(){
+        var billAmount=document.getElementById("billAmount").value;
+        var tipPercentage=document.getElementById("tipPercentage").value;
+        
+        var amount=Number(billAmount);
+        var percentage=Number(tipPercentage);       
+        
+        if(isNaN(amount)||isNaN(percentage)){
+            alert("Please enter the valid numbers.");
+            return;
+        }
+
+        var tipAmount=amount*(percentage/100)
+        var totalAmount=amount+tipAmount;
+        
+        document.getElementById("tipAmount").innerHTML=`Tip Amount: $${tipAmount.toFixed(2)}`;
+        document.getElementById("totalAmount").innerHTML=`Total Amount: $${totalAmount.toFixed(2)}`;
+        }
+    </script>
+</head>
+<body>
+    <form>
+        <div>
+            <label for="billAmount">BILL AMOUNT$</label>
+            <input type="number" name="billAmount" id="billAmount" required>
+        </div>
+        <div>
+            <label for="tipPercentage">TIP PERCENTAGE%</label>
+            <input type="number" name="tipPercentage" id="tipPercentage" required>
+        </div>
+        <div>
+            <label for="tipAmount">TIP AMOUNT & TOTAL AMOUNT</label>
+            <button type="button" onclick="addValues()">CALCULATE</button>
+        </div>
+        <div>
+            <p id="tipAmount"></p>
+            <p id="totalAmount"></p>
+        </div>
+    </form>
+</body>
+</html>

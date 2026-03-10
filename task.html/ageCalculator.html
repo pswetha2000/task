@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGE CALCULATOR</title>
+</head>
+<script>
+    function age(){
+    var currentYear=2026;
+    var birthYear=document.getElementById("birthYear").value;
+    var year=Number(birthYear);
+
+    if(isNaN(currentYear<=0)){
+        alert("Please the enter the valid number");
+        return;
+    }
+    var currentAge=currentYear-birthYear;
+    var reachHundred=100-currentAge;
+
+    document.getElementById("currentAge").innerHTML=`Current Age :${currentAge}`;
+    document.getElementById("reachHundred").innerHTML=` Reach Hundred :${reachHundred}`;
+    }
+
+</script>
+<body>
+    <form>
+        <div>
+            <label for="birthYear">BIRTHYEAR</label>
+            <input type="number" name="birthYear" id="birthYear" required>
+        </div>
+        <div>
+            <button type="button" onclick="age()">CALCULATE</button>
+        </div>
+        <div>
+            <p id="currentAge"></p>
+            <p id="reachHundred"></p>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RANDOM CODE EXECUTES</title>
+</head>
+<script>
+    function calculate(){
+        const quotes=["Every day is a new chance.","Laugh a little every day.","Think before you speak.","Learn from yesterday, live for today, hope for tomorrow.","You are never too small to make a big difference."];
+        const randomIndex=Math.floor(Math.random()*quotes.length);
+        const quote=quotes[randomIndex];
+        document.getElementById("quotesExecute").innerHTML=quote;
+    }
+</script>
+<body>
+<form>
+    <div>
+        <button type="button" onclick="calculate()">QUOTES</button>
+    </div>
+    <p id="quotesExecute"></p>
+</form>    
+</body>
+</html>
